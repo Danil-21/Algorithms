@@ -6,6 +6,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 import java.nio.file.Path;
 
+//java -cp target/classes ArrowRecognitionApp
+
 /** Точка входа: загружает CSV и открывает приложение с управляемым обучением. */
 public final class ArrowRecognitionApp {
     private ArrowRecognitionApp() { }

@@ -10,13 +10,13 @@
         <module name="Practice4" />
         <module name="Practice5" />
         <module name="Practice6" />
-        <module name="Practice6_1" />
-        <module name="Practice7 (1)" />
+        <module name="Practice7" />
         <module name="Practice2" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
-      <module name="Practice7" target="17" />
+      <module name="Practice6_1" target="22" />
+      <module name="Practice7 (1)" target="17" />
     </bytecodeTargetLevel>
   </component>
 </project>
