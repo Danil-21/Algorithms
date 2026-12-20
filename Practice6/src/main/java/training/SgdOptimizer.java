@@ -23,7 +23,7 @@ public final class SgdOptimizer {
         for (int i = 0; i < parameters.length; i++) {
             for (int j = 0; j < parameters[i].length; j++) {
 
-                parameters[i][j] -= learningRate * gradients[i][i];
+                parameters[i][j] -= learningRate * gradients[i][j];
             }
         }
     }
