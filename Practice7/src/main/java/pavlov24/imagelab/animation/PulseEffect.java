@@ -21,6 +21,16 @@ public final class PulseEffect implements AnimationEffect {
     @Override public ImageData render(ImageData source, double progress, Map<String, Double> parameters) {
         // TODO: используйте периодическую функцию от progress и параметр strength,
         // чтобы получить коэффициент яркости, затем примените его ко всем пикселям.
-        return source;
+
+        double strength = parameters.get("strength");
+
+        double wave = (1.0 - Math.cos(2.0 * Math.PI * progress)) / 2.0;
+
+        double brightness = 1.0 - strength * wave;
+
+        return AnimationEffectSupport.scaleByOpacity(
+                source,
+                (x, y) -> brightness
+        );
     }
 }

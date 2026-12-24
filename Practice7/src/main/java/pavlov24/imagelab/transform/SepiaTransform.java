@@ -17,9 +17,32 @@ public final class SepiaTransform extends AbstractImageTransform {
         // TODO: вычислите яркость каждого пикселя, получите оттенок сепии и смешайте его
         // с исходными RGB-каналами по параметру amount (0 — исходник, 1 — полная сепия).
 
+        double amount = parameters.get("amount");
 
+        ImageData result = ImageData.createRgb(source.width(), source.height());
 
-        return source;
+        for (int y = 0; y < source.height(); y++) {
+            for (int x = 0; x < source.width(); x++) {
+
+                Color color = new Color(source.argbAt(x, y));
+
+                double brightness = 0.299 * color.getRed()
+                                    + 0.587 * color.getGreen()
+                                    + 0.114 * color.getBlue();
+
+                int sepiaRed = ImageMatrices.clamp((int) Math.round(brightness * 1.15));
+                int sepiaGreen = ImageMatrices.clamp((int) Math.round(brightness));
+                int sepiaBlue = ImageMatrices.clamp((int) Math.round(brightness * 0.75));
+
+                int red = mix(color.getRed(), sepiaRed, amount);
+                int green = mix(color.getGreen(), sepiaGreen, amount);
+                int blue = mix(color.getBlue(), sepiaBlue, amount);
+
+                result.setArgb(x, y, new Color(red, green, blue).getRGB());
+            }
+        }
+
+        return result;
     }
 
     private int mix(int original, int sepia, double amount) {

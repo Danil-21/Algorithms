@@ -21,6 +21,22 @@ public final class DisappearWaveEffect implements AnimationEffect {
     @Override public ImageData render(ImageData source, double progress, Map<String, Double> parameters) {
         // TODO: реализуйте волну исчезновения. Можно использовать маску появления
         // и вычислять видимость как 1 - mask.
-        return source;
+
+        double softness = parameters.get("softness");
+
+        double front = progress * (1.0 + softness) - softness / 2.0;
+
+        return AnimationEffectSupport.scaleByOpacity(
+                source,
+                (x, y) -> {
+                    double position = (x + 0.5) / source.width();
+
+                    double t = (front - position) / softness + 0.5;
+
+                    double appear = AnimationEffectSupport.smooth(t);
+
+                    return 1.0 - appear;
+                }
+        );
     }
 }

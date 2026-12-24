@@ -21,6 +21,20 @@ public final class AppearWaveEffect implements AnimationEffect {
     @Override public ImageData render(ImageData source, double progress, Map<String, Double> parameters) {
         // TODO: постройте коэффициент видимости для каждого пикселя по progress и softness,
         // примените его к исходному цвету и верните новый кадр.
-        return source;
+
+        double softness = parameters.get("softness");
+
+        double front = progress * (1.0 + softness) - softness / 2.0;
+
+        return AnimationEffectSupport.scaleByOpacity(
+                source,
+                (x, y) -> {
+                    double position = (x + 0.5) / source.width();
+
+                    double t = (front - position) / softness + 0.5;
+
+                    return AnimationEffectSupport.smooth(t);
+                }
+        );
     }
 }
